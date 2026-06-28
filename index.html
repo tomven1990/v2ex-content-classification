@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2EX 帖子分类全景调研（2026-06）</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#1c2733;--mut:#5c6b7a;--line:#e3e8ee;--brand:#0a7d5a;--brand2:#0d9488;--accent:#e0492f;--chip:#eef3f8;--chipink:#3a4a5a;--badge:#fff3ec;--badgeink:#c5421f;--shadow:0 1px 3px rgba(20,40,60,.06),0 8px 24px rgba(20,40,60,.05)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--brand)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+/* hero */
+.hero{background:linear-gradient(135deg,#0b3d2e 0%,#0a7d5a 55%,#0d9488 100%);color:#eafff7;padding:54px 0 46px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:320px;height:320px;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 70%)}
+.hero .wrap{position:relative}
+.kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;opacity:.85;font-weight:600}
+.hero h1{font-size:38px;line-height:1.2;margin:.3em 0 .35em;font-weight:800}
+.hero p.lead{font-size:18px;max-width:760px;opacity:.95;margin:.2em 0 1.4em}
+.facts{display:flex;flex-wrap:wrap;gap:10px}
+.fact{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 14px;font-size:14px}
+.fact b{font-size:20px;display:block;font-weight:800}
+/* nav */
+nav.toc{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:10px 20px}
+nav.toc a{white-space:nowrap;font-size:13.5px;color:var(--mut);text-decoration:none;padding:6px 11px;border-radius:8px;font-weight:600}
+nav.toc a:hover{background:var(--chip);color:var(--brand)}
+/* sections */
+section{padding:48px 0 8px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.sec-h h2{font-size:27px;margin:0;font-weight:800;letter-spacing:-.01em}
+.sec-h .num{color:var(--brand2);font-weight:800;font-size:15px;border:2px solid var(--brand2);border-radius:8px;padding:2px 9px}
+.sec-sub{color:var(--mut);margin:.2em 0 1.4em;font-size:15.5px;max-width:820px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow);margin-bottom:16px}
+.callout{background:#f0faf6;border:1px solid #bfe6d6;border-left:4px solid var(--brand);border-radius:10px;padding:16px 20px;margin:14px 0;font-size:15px}
+.callout b{color:var(--brand)}
+.warn{background:#fff7ed;border-color:#fed7aa;border-left-color:var(--accent)}
+.warn b{color:var(--badgeink)}
+/* tldr */
+.tldr-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tldr-grid .card{margin:0}
+.tldr-grid h3{margin:.1em 0 .4em;font-size:17px}
+.tldr-grid p{margin:0;font-size:14.5px;color:var(--mut)}
+.big{font-size:15px}
+/* official structure */
+.layers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.layer{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.layer .lnum{font-size:12px;font-weight:700;color:var(--brand2);letter-spacing:.1em}
+.layer h3{margin:.25em 0 .35em;font-size:18px}
+.layer p{font-size:14px;color:var(--mut);margin:.2em 0}
+.tabchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tabchips span{background:var(--chip);color:var(--chipink);border-radius:7px;padding:3px 9px;font-size:12.5px;font-weight:600}
+.planes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.plane{border:1px solid var(--line);border-radius:11px;padding:13px 16px;background:#fbfcfd}
+.plane h4{margin:0 0 3px;font-size:15px}
+.plane .pn{font-size:12px;color:var(--brand2);font-weight:700}
+.plane p{margin:.2em 0 0;font-size:13px;color:var(--mut)}
+.metanodes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.metanode{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;border:1px dashed var(--line);border-radius:9px;padding:10px 12px}
+.metanode code{background:var(--chip);border-radius:5px;padding:1px 6px;font-size:12px;color:var(--accent)}
+/* chart */
+.bar-row{display:grid;grid-template-columns:170px 1fr 110px;align-items:center;gap:10px;margin:7px 0}
+.bar-label{font-size:13.5px;font-weight:600;text-align:right}
+.bar-track{background:var(--chip);border-radius:6px;height:18px;overflow:hidden}
+.bar-fill{display:block;height:100%;background:linear-gradient(90deg,#0d9488,#e0492f);border-radius:6px}
+.bar-val{font-size:13px;color:var(--mut);font-weight:600}
+.bar-val small{font-weight:400;font-size:11px}
+/* genres */
+.genre{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow);margin-bottom:15px}
+.genre-h{display:flex;align-items:flex-start;gap:13px}
+.genre-ic{font-size:30px;line-height:1}
+.genre-h h3{margin:0;font-size:19px}
+.essence{margin:.2em 0 0;color:var(--mut);font-size:14px}
+.eng-pill{margin-left:auto;background:var(--badge);color:var(--badgeink);border-radius:20px;padding:5px 13px;font-weight:800;font-size:15px;white-space:nowrap}
+.eng-pill small{font-weight:500;font-size:11px}
+.desc{margin:.9em 0 .5em;font-size:15px}
+.why{font-size:14px;color:#3f4e5d;background:#f7f9fb;border-radius:9px;padding:9px 13px;margin:.4em 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:.5em 0}
+.tag{background:var(--chip);color:var(--chipink);border-radius:6px;padding:2px 9px;font-size:12px;font-weight:600}
+details summary{cursor:pointer;font-size:13.5px;color:var(--brand);font-weight:600;padding:6px 0;user-select:none}
+ul.cases{list-style:none;padding:0;margin:.3em 0 0}
+ul.cases li{border-top:1px solid var(--line);padding:11px 0}
+ul.cases a{font-weight:600;text-decoration:none;font-size:15px}
+ul.cases a:hover{text-decoration:underline}
+.cases .meta{display:flex;align-items:center;gap:8px;margin:4px 0 2px;flex-wrap:wrap}
+.node{background:#eaf2fb;color:#2b6cb0;border-radius:6px;padding:1px 8px;font-size:11.5px;font-weight:600}
+.rb{background:var(--badge);color:var(--badgeink);border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:700}
+.rb small{font-weight:400;font-size:10px}
+.date{color:#9aa7b3;font-size:12px}
+.snip{margin:.2em 0 0;font-size:13px;color:var(--mut);line-height:1.6}
+/* schools */
+.school{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow);margin-bottom:15px}
+.school-h{display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}
+.school-code{flex:none;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#0a7d5a,#0d9488);color:#fff;font-weight:800;font-size:19px;display:grid;place-items:center}
+.school-h h3{margin:0;font-size:18px}
+.school-h p{margin:.25em 0 0;font-size:14px;color:var(--mut)}
+ul.srcs{list-style:none;padding:0;margin:.6em 0 0}
+ul.srcs li{border-top:1px solid var(--line);padding:11px 0}
+.src-h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.src-h a{font-weight:700;text-decoration:none;font-size:15px}
+.src-meta{font-size:11.5px;color:#fff;background:#64748b;border-radius:5px;padding:1px 8px;font-weight:600}
+ul.srcs p{margin:.3em 0 0;font-size:13.5px;color:var(--mut)}
+/* monthly + meme */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.mcard,.meme{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.mcard h4,.meme h4{margin:0 0 5px;font-size:15px}
+.mcard p,.meme p{margin:0 0 6px;font-size:13.5px;color:var(--mut)}
+.mcard a{font-size:13px;font-weight:600;text-decoration:none}
+.meme h4 a{color:var(--brand)}
+/* timeline */
+.tl-row{display:grid;grid-template-columns:88px 1fr;gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+.tl-year{font-weight:800;color:var(--brand2);font-size:14px}
+.tl-row p{margin:0;font-size:14.5px}
+/* links */
+.lgroup{margin-bottom:18px}
+.lgroup h4{margin:0 0 8px;font-size:15px;color:var(--brand)}
+.lgroup ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+.lgroup li{font-size:13.5px;border-bottom:1px solid var(--line);padding:5px 0}
+.lgroup a{text-decoration:none}
+.lgroup a:hover{text-decoration:underline}
+/* footer */
+footer{margin-top:40px;background:#0b2a22;color:#bfe6d6;padding:30px 0 40px;font-size:13px}
+footer a{color:#7fe6c4}
+footer .wrap p{margin:.4em 0}
+@media(max-width:760px){
+ .tldr-grid,.layers,.planes,.grid2,.grid3,.metanodes,.lgroup ul{grid-template-columns:1fr}
+ .bar-row{grid-template-columns:120px 1fr 86px}
+ .bar-label{font-size:12px}
+ .hero h1{font-size:29px}
+ .eng-pill{margin-left:0}
+ .genre-h{flex-wrap:wrap}
+}
+</style></head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">V2EX · way to explore · 内容生态调研</div>
+  <h1>V2EX 帖子都在聊什么？<br>一份最近内容的分类全景图</h1>
+  <p class="lead">从官方“位面 / Tab / 节点”三层体系，到真实在发的 14 大主题与典型 case，再到“已经有人怎么给 V2EX 分类/分析”——一次看懂这个中文极客社区到底在聊什么。</p>
+  <div class="facts">
+    <div class="fact"><b>500</b>抽样主题（去重）</div>
+    <div class="fact"><b>64</b>个节点 + 11 个 Tab</div>
+    <div class="fact"><b>90%+</b>来自近 1–2 个月</div>
+    <div class="fact"><b>1353</b>官方节点 / 6 大位面</div>
+    <div class="fact"><b>57</b>条第三方来源</div>
+  </div>
+</div></header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#tldr">核心结论</a>
+  <a href="#method">数据与方法</a>
+  <a href="#official">官方分类体系</a>
+  <a href="#genres">14 大实际主题</a>
+  <a href="#chart">引爆力排行</a>
+  <a href="#monthly">月经帖图鉴</a>
+  <a href="#memes">梗与黑话</a>
+  <a href="#schools">已有的分类与分析</a>
+  <a href="#timeline">著名事件</a>
+  <a href="#outside">外部视角</a>
+  <a href="#links">关键链接</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="tldr"><div class="sec-h"><span class="num">TL;DR</span><h2>三句话看完</h2></div>
+<div class="tldr-grid">
+  <div class="card"><h3>① 官方分三层，AI 抢着自建节点</h3><p class="big">Tab（11 个首页视图）→ 位面（6 大节点分组）→ 节点（1353+ 个，类似 subreddit）。近两年最“活”的是承载 AI / 加密 / 情感的新位面，用户自建节点里<b>“副业”“Vibe Coding”常年霸榜</b>。</p></div>
+  <div class="card"><h3>② AI 抢量，但“情感/人生”最炸</h3><p class="big">按发帖量，<b>AI 大模型工具</b>是当下第一主题；但按“单帖能炸出多少回复”，<b>情感（80 回复/帖）、健康（65）</b>才是真正的流量之王。V2EX 名义上是技术站，最出圈的却是深夜人生帖。</p></div>
+  <div class="card"><h3>③ V2EX 早就把“水帖”制度化了</h3><p class="big">官方专设 <code>monthly</code>（每月都会出现的那种主题，不进首页/RSS）、<code>ohno</code>（请别再发）、<code>flamewar</code>（水深火热，引战收纳）等“元节点”——“月经帖”是被官方明码标价管理的。</p></div>
+  <div class="card"><h3>④ 第三方几乎不做语义分类</h3><p class="big">绝大多数“V2EX 热帖榜”项目直接复用官方两个原生信号：<b>节点（归类）+ 回复数（排名）</b>。真正做语义主题分类的是少数 AI 日报（如《V2EX 每日观察》）。</p></div>
+</div>
+</section>
+
+<section id="method"><div class="sec-h"><span class="num">00</span><h2>数据与方法（先说清楚口径）</h2></div>
+<p class="sec-sub">怎么得到这份分类的，以及哪些数字能信、哪些只是参考。</p>
+<div class="card">
+<p style="margin-top:0"><b>数据来源：</b>① V2EX 公开 API（<code>hot.json</code> 当日最热、<code>latest.json</code> 最新、<code>show.json?node_name=</code> 节点主题）抽样了 64 个代表性节点 + 11 个首页 Tab，去重后得到约 <b>500 条主题</b>；② 官方 <code>/planes</code> 位面页（1353 节点的完整分组）；③ 由多智能体并行检索的 <b>57 条第三方来源</b>（GitHub 项目、知乎、博客、维基、HN）。</p>
+<div class="callout warn"><b>重要口径提醒：</b>本文“各主题<u>帖数</u>”受抽样方式影响（我对每个节点各取约 10 条），<b>不代表全站真实占比</b>，只用于说明“这些主题都在被频繁讨论”。真正可比的硬指标是 <b>“平均回复/帖”（引爆力）</b> 与每条 case 的<b>真实回复数</b>——这些都来自 API 原始数据，可点链接复核。</div>
+<p style="margin-bottom:0"><b>时间窗：</b>抽样主题约 90% 集中在 2026 年 5–6 月（调研日 2026-06-28），少量长尾可回溯到 1 月，足以反映“最近一两个月”的内容面貌。</p>
+</div>
+</section>
+
+<section id="official"><div class="sec-h"><span class="num">01</span><h2>官方分类体系：三层结构</h2></div>
+<p class="sec-sub">V2EX 自己怎么组织内容——这是一切分类的底座。Tab 是“视图”，位面是“归属”，节点是“最小单位”。</p>
+<div class="layers">
+  <div class="layer"><div class="lnum">第 1 层 · 视图</div><h3>11 个首页 Tab</h3><p>把多个相关节点聚合到首页的标签，用 <code>?tab=</code> 切换。前 8 个按主题分，后 3 个是排序/内容流。</p>
+  <div class="tabchips"><span>技术</span><span>创意</span><span>好玩</span><span>Apple</span><span>酷工作</span><span>交易</span><span>城市</span><span>问与答</span><span>最热</span><span>全部</span><span>R2</span></div></div>
+  <div class="layer"><div class="lnum">第 2 层 · 归属</div><h3>6 大“位面 planes”</h3><p>官方对 1353 个节点的正式分组，全用《龙与地下城》异界面命名——极客趣味本身。</p><p style="margin-top:8px;font-size:13px">见右侧分解 →</p></div>
+  <div class="layer"><div class="lnum">第 3 层 · 单位</div><h3>1353+ 个节点 node</h3><p>最小内容单位，类似 Reddit 的 subreddit。每个帖子必属于一个节点。最活跃的是 <b>问与答(qna)</b> 与 <b>二手/综合(all4all)</b>。访问：<code>/go/节点名</code>。</p></div>
+</div>
+<div class="card" style="margin-top:16px">
+<h3 style="margin-top:0">6 大位面拆解</h3>
+<div class="planes">
+  <div class="plane"><div class="pn">最大 · 784 节点</div><h4>机械境 Mechanus</h4><p>技术 / 硬件 / 编程 / 数码：程序员、Linux、macOS、Java、各 AI 厂商、Steam… 对应首页 技术 / Apple tab。</p></div>
+  <div class="plane"><div class="pn">200 节点 · 最“活”</div><h4>奔放之野 Arborea</h4><p>新潮 / 折腾 / 情感：Vibe Coding、DeepSeek、Codex、稳定币、股票、撸毛、相亲、把妹、润学——近年新热点都长在这里。</p></div>
+  <div class="plane"><div class="pn">119 节点</div><h4>灰色荒野 Gray Waste</h4><p>站务 / 分享 / 元社区：分享发现、分享创造、树洞、反馈、晒晒更健康、业界八卦。</p></div>
+  <div class="plane"><div class="pn">110 节点</div><h4>混沌海 Limbo</h4><p>地理 / 城市 / 问答：地球、问与答、各大城市、酷工作、二手交易、签证、移民。</p></div>
+  <div class="plane"><div class="pn">90 节点</div><h4>极乐境 Elysium</h4><p>文艺 / 生活 / 兴趣：音乐、电影、摄影、阅读、旅行、美食、信用卡、情感问题、心理学。</p></div>
+  <div class="plane"><div class="pn">50 节点</div><h4>法印城 Sigil</h4><p>品牌 / 消费 / 物欲：UNIQLO、Nike、MUJI、BMW、各大银行、村上春树、The Beatles。</p></div>
+</div>
+</div>
+<div class="card">
+<h3 style="margin-top:0">“元节点”：V2EX 把月经帖/水帖制度化的地方</h3>
+<p class="sec-sub" style="margin-bottom:10px">这是 V2EX 最有意思的设计——官方专门设节点来<b>收纳并降权</b>反复出现或不受欢迎的内容。</p>
+<div class="metanodes">
+  <div class="metanode"><code>monthly</code><div><b>每个月都会出现的那种主题</b>（1490 帖）。header 明说“本节点主题不出现在首页和 RSS 中”——专收月经帖。</div></div>
+  <div class="metanode"><code>flamewar</code><div><b>水深火热</b>（逾 1.5 万帖，元节点最大）。吵起来的帖被移到这里，管理员“不细看谁对谁错”，人身攻击者封号。</div></div>
+  <div class="metanode"><code>ohno</code><div><b>请不要再发这样的文章</b>（72 帖）。管理员把垃圾营销/标题党的“典型”移来公开示众。</div></div>
+  <div class="metanode"><code>naq</code><div><b>不是问题的问题</b>（112 帖）。以提问为名实则情绪宣泄/钓鱼的“伪问题”，与 qna 形成对照。</div></div>
+  <div class="metanode"><code>treehole</code><div><b>树洞</b>（55 帖）。匿名情绪倾诉，“社恐友好”。</div></div>
+  <div class="metanode"><code>gossip</code><div><b>业界八卦</b>（187 帖）。科技圈吃瓜：某某加入某 AI 公司、某公司裁员…紧跟实时事件。</div></div>
+</div>
+</div>
+</section>
+
+<section id="genres"><div class="sec-h"><span class="num">02</span><h2>实际在发什么：14 大主题图鉴</h2></div>
+<p class="sec-sub">这才是“最近的帖子到底在聊什么”。每个主题配真实典型 case（标题为真实链接，带节点、回复数、日期与开头摘录）。🔥 数字是该主题样本的平均回复/帖。</p>
+
+    <article class="genre">
+      <header class="genre-h">
+        <span class="genre-ic">🤖</span>
+        <div><h3>AI 浪潮 / 大模型工具</h3><p class="essence">当下 V2EX 的第一大主题，按帖量算稳居榜首。</p></div>
+        <span class="eng-pill" title="样本中该主题平均每帖回复数">🔥 9<small>回复/帖</small></span>
+      </header>
+      <p class="desc">Cursor、Claude Code、Codex、OpenAI、DeepSeek、Gemini 等节点全线活跃。最高频的不是“怎么用 AI 写代码”，而是 <b>账号与额度的江湖</b>——拼车成品号、封号、速率限制、稳定出口 IP 被封、本地模型怎么配、AI 工具导航、靠 AI 做独立产品。</p>
+      <p class="why"><b>为什么是 V2EX 的典型：</b>V2EX 用户是 AI 工具的最早一批重度付费用户，这里几乎是中文圈 AI 编程“前线战报”的集散地。</p>
+      <div class="tags"><span class="tag">Cursor</span><span class="tag">Claude Code</span><span class="tag">OpenAI</span><span class="tag">DeepSeek</span><span class="tag">Vibe Coding</span><span class="tag">AI Agent</span><span class="tag">人工智能</span></div>
+      <details open><summary>典型 case（点击展开/收起 · 真实链接）</summary><ul class="cases"><li><a href="https://www.v2ex.com/t/1223262" target="_blank" rel="noopener">ClaudeCode 稳定的美国出口 IP 都能被封</a><span class="meta"><span class="node">Claude Code</span><span class="rb">50<small>回复</small></span><span class="date">2026-06-27</span></span><p class="snip">今天突然就 400 This organization has been disabled.  我刚用了 20 天都不到，一个稳定的硅谷出口 IP  没有任何通知消息。。。…</p></li><li><a href="https://www.v2ex.com/t/1223251" target="_blank" rel="noopener">你有新的速率限制重置机会～</a><span class="meta"><span class="node">OpenAI</span><span class="rb">43<small>回复</small></span><span class="date">2026-06-27</span></span><p class="snip">刚刚打开 Codex    ![]( https://i.imgur.com/5F61hwW.png)</p></li><li><a href="https://www.v2ex.com/t/1220845" target="_blank" rel="noopener">我一个朋友说，去年她在 DeepSeek 官网充了 100 块钱，到现在还没用完。</a><span class="meta"><span class="node">DeepSeek</span><span class="rb">43<small>回复</small></span><span class="date">2026-06-16</span></span><p class="snip">一开始我以为是 DeepSeek 便宜得离谱。  后来我也充值了。  现在我才知道，再便宜也不可能 100 块钱用一年。  她其实是在隐晦的告诉我：太难用了，根本不用，…</p></li><li><a href="https://www.v2ex.com/t/1220974" target="_blank" rel="noopener">codex 与 Claude 相比，仍然存在差距</a><span class="meta"><span class="node">Claude Code</span><span class="rb">39<small>回复</small></span><span class="date">2026-06-17</span></span><p class="snip">昨天晚上一个问题，使用 codex 进行修复，修了 A bug ，出现了 B bug ，修了 B ，出现 A 。反反复复实在受不了，尝试 Claude 4.8 ，一次性完美解决。</p></li><li><a href="https://www.v2ex.com/t/1219998" target="_blank" rel="noopener">买 macbook pro 笔记本，跑本地模型，怎么配置性价比比较高？</a><span class="meta"><span class="node">Local LLM</span><span class="rb">41<small>回复</small></span><span class="date">2026-06-12</span></span><p class="snip">macbook pro 跑本地模型，64g 内存够用吗？ 64g 可以跑哪些模型呢？ 等 9 月新品还是现在呢？ 不懂 mac 的商品啊</p></li><li><a href="https://www.v2ex.com/t/1223409" target="_blank" rel="noopener">自己做中转站遇到的坑总结</a><span class="meta"><span class="node">分享创造</span><span class="rb">9<small>回复</small></span><span class="date">2026-06-28</span></span><p class="snip">上个月开始运营 AI 中转站 鱼鱼连线 https://yylx.io 开始以为应该不算难，因为看到不少十几岁的人在做，结果上来之后就踩了一堆坑，钱也投进去不少，最近算是刚从一堆大…</p></li></ul></details>
+    </article>
+    <article class="genre">
+      <header class="genre-h">
+        <span class="genre-ic">💻</span>
+        <div><h3>技术问答 / 编程语言</h3><p class="essence">V2EX 的老本行，常年稳定的基本盘。</p></div>
+        <span class="eng-pill" title="样本中该主题平均每帖回复数">🔥 8<small>回复/帖</small></span>
+      </header>
+      <p class="desc">程序员、Python、Go、前端、Linux、iDev 等节点的求助、踩坑、选型、转行。近期一个超高频子类是 <b>独立开发者“苹果开发者账号被封”</b> 的连环血泪帖。</p>
+      <p class="why"><b>为什么是 V2EX 的典型：</b>“求助 + 晒踩坑 + 互相抬杠”是论坛形态的天然产物，也是外部把 V2EX 类比 Hacker News 的原因。</p>
+      <div class="tags"><span class="tag">程序员</span><span class="tag">Python</span><span class="tag">Go</span><span class="tag">前端开发</span><span class="tag">Linux</span><span class="tag">iDev</span></div>
+      <details open><summary>典型 case（点击展开/收起 · 真实链接）</summary><ul class="cases"><li><a href="https://www.v2ex.com/t/1222395" target="_blank" rel="noopener">独立开发之路折戟，苹果开发者直接封号！在线求助</a><span class="meta"><span class="node">iDev</span><span class="rb">150<small>回复</small></span><span class="date">2026-06-23</span></span><p class="snip">待终止通知   经进一步审查与您的 Apple 开发者计划会员资格相关的活动，我们发现您的会员资格或与您的帐户关联的会员资格已被用于不诚实或欺诈活动，违反了 Apple 开发…</p></li><li><a href="https://www.v2ex.com/t/1223266" target="_blank" rel="noopener">梯子坏了 vless 加 reality 突然就坏了</a><span class="meta"><span class="node">程序员</span><span class="rb">47<small>回复</small></span><span class="date">2026-06-27</span></span><p class="snip">xray 上 vless reality 之前看了说很隐蔽了，突然就坏了。 现在还有什么方案更好的吗？ AI 自己写协议如何？</p></li><li><a href="https://www.v2ex.com/t/1223320" target="_blank" rel="noopener">尼日利亚礼品卡被干掉后老哥们都是怎么订阅的？</a><span class="meta"><span class="node">程序员</span><span class="rb">21<small>回复</small></span><span class="date">2026-06-27</span></span><p class="snip">最近好多商家都下架了我看，一问就是没货了，还有别的办法享受 6 折订阅吗 我什么都会做的😔</p></li><li><a href="https://www.v2ex.com/t/1218149" target="_blank" rel="noopener">感觉是我太蠢了吗？ Apple 开发者账号支付出现了很多问题</a><span class="meta"><span class="node">iDev</span><span class="rb">19<small>回复</small></span><span class="date">2026-06-05</span></span><p class="snip">最开始我是在 Developer App 上申请开发者，然后就是一直提示 [联系我们] 也不说啥原因，他这个联系我们就跳转了一个网页，然后我也不知道到怎么联系了，后来就知道了。 …</p></li><li><a href="https://www.v2ex.com/t/1222595" target="_blank" rel="noopener">独立开发，苹果封号问题复盘</a><span class="meta"><span class="node">iDev</span><span class="rb">26<small>回复</small></span><span class="date">2026-06-24</span></span><p class="snip">看到 V 友折戟的帖子着实惋惜，https://www.v2ex.com/t/1222395 这让我想起自己的经历，分享下我被苹果封禁开发者账号的过程  我做的两款工具 AP…</p></li></ul></details>
+    </article>
+    <article class="genre">
+      <header class="genre-h">
+        <span class="genre-ic">💔</span>
+        <div><h3>情感 / 人生树洞</h3><p class="essence">按“单帖引爆力”算的真正的流量之王（平均 80 回复/帖）。</p></div>
+        <span class="eng-pill" title="样本中该主题平均每帖回复数">🔥 80<small>回复/帖</small></span>
+      </header>
+      <p class="desc">离婚、订婚、婆媳同住、夫妻吵架、被绿、“人生有什么意义”。“情感问题”节点的帖子动辄上百回复，是全站最容易炸的内容。</p>
+      <p class="why"><b>为什么是 V2EX 的典型：</b>理性技术中产在深夜的情绪出口；越是私人化、越有“狗血细节”的帖，越能调动 V 友的“帮你分析一下”。</p>
+      <div class="tags"><span class="tag">情感问题</span><span class="tag">树洞</span><span class="tag">随想</span><span class="tag">家庭</span></div>
+      <details open><summary>典型 case（点击展开/收起 · 真实链接）</summary><ul class="cases"><li><a href="https://www.v2ex.com/t/1223069" target="_blank" rel="noopener">准备订婚了，因为她妈妈以后要不要长期同住这件事，我第一次有点想退了</a><span class="meta"><span class="node">情感问题</span><span class="rb">282<small>回复</small></span><span class="date">2026-06-26</span></span><p class="snip">先说下背景，避免信息太少。  我 31 ，她 29 ，在一起两年多，都是普通打工人。我做开发，税前年包大概 45 左右，她做产品，税前 30 出头。感情一直还可以，平时很少大吵…</p></li><li><a href="https://www.v2ex.com/t/1220677" target="_blank" rel="noopener">老哥们，帮我分析一下，没想到这个狗血的事情，发生在我的身上</a><span class="meta"><span class="node">情感问题</span><span class="rb">144<small>回复</small></span><span class="date">2026-06-15</span></span><p class="snip">我和女朋友是 22 年 11 月在一起的，最开始是异地，后面在 23 年我来到深圳，结束异地  结束异地之后，她父母得知她有男朋友之后，正好端午，让我去她家看看  大概见了…</p></li><li><a href="https://www.v2ex.com/t/1222418" target="_blank" rel="noopener">昨天又跟我老婆吵了一架</a><span class="meta"><span class="node">情感问题</span><span class="rb">135<small>回复</small></span><span class="date">2026-06-24</span></span><p class="snip">躺床上刷着手机，突然跟我来了一句，让我跟我妹说暑假不要来了。我说你怎么不直接跟她说，她说不想做这个坏人，怕被记恨。然后我开玩笑说了一句那我也不想被记恨。后面我就没理她了，然后就开始…</p></li><li><a href="https://www.v2ex.com/t/1223325" target="_blank" rel="noopener">31 岁，在离婚前夜，我终于承认自己从未真正活过</a><span class="meta"><span class="node">情感问题</span><span class="rb">106<small>回复</small></span><span class="date">2026-06-27</span></span><p class="snip">每天两点一线，工作、回家，困在这个小小的屋子里。我不知道人生到底有什么意思，除了妻子之外，我几乎没有产生过任何真实的人与人的连接。外面装修声吵吵闹闹，全世界好像都在热火朝天地建设什…</p></li><li><a href="https://www.v2ex.com/t/1220552" target="_blank" rel="noopener">两年感情结束</a><span class="meta"><span class="node">情感问题</span><span class="rb">43<small>回复</small></span><span class="date">2026-06-15</span></span><p class="snip">如题，今天我跟我谈了两年的女朋友分手了，我们俩之间好像并没大问题，站在我的角度看就是小事积攒的多了，两个人都看不到希望了，自然而然也就走到这一步了。  我跟她是两年前同事认识的…</p></li></ul></details>
+    </article>
+    <article class="genre">
+      <header class="genre-h">
+        <span class="genre-ic">🩺</span>
+        <div><h3>健康 / 身心</h3><p class="essence">引爆力第二名（平均 65 回复/帖）。</p></div>
+        <span class="eng-pill" title="样本中该主题平均每帖回复数">🔥 65<small>回复/帖</small></span>
+      </header>
+      <p class="desc">新冠后遗症、颈椎病、鼠标手、午休失眠、手术康复、心理与抑郁。带着程序员特有的“久坐职业病”底色。</p>
+      <p class="why"><b>为什么是 V2EX 的典型：</b>同温层共鸣极强——大家都是同一种坐姿、同一种作息、同一批病。</p>
+      <div class="tags"><span class="tag">健康</span><span class="tag">健身</span><span class="tag">抑郁症</span><span class="tag">心理学</span></div>
+      <details open><summary>典型 case（点击展开/收起 · 真实链接）</summary><ul class="cases"><li><a href="https://www.v2ex.com/t/1216904" target="_blank" rel="noopener">新冠之后，大家有什么后遗症吗？</a><span class="meta"><span class="node">健康</span><span class="rb">222<small>回复</small></span><span class="date">2026-06-01</span></span><p class="snip">先是反复感染过几轮（每次大爆发基本都中，只是后面症状都很轻），现在感觉呼吸系统感觉很差，很容易感冒，稍微凉一点没注意就留鼻涕感冒了。一感冒肺就很难受，咳得厉害。而且现在感冒稍微重一…</p></li><li><a href="https://www.v2ex.com/t/1216203" target="_blank" rel="noopener">午休求救，要崩溃了</a><span class="meta"><span class="node">健康</span><span class="rb">83<small>回复</small></span><span class="date">2026-05-28</span></span><p class="snip">程序员，33 岁。情况是 12.40 点放倒椅子，能驾脚的椅子。  13 点扔掉手机，准备睡觉，开始出现睡意，迷迷糊糊，突然深呼吸，一下子人就醒了。或者就是迷迷糊糊脑子一激灵开…</p></li><li><a href="https://www.v2ex.com/t/1216211" target="_blank" rel="noopener">鼻中隔偏曲术后第 9 天</a><span class="meta"><span class="node">健康</span><span class="rb">77<small>回复</small></span><span class="date">2026-05-28</span></span><p class="snip">鼻子不完全通气已经 10 多年，小的时候还以为是正常的，随着年龄增长，最近 5 年变得尤其严重，白天偶尔也堵，但还能接受，不影响工作和生活。要命的是晚上睡觉左边堵完堵右边，甚至两个…</p></li><li><a href="https://www.v2ex.com/t/1221949" target="_blank" rel="noopener">上周工作强度过高，鼠标手了，手疼的睡不着觉，换鼠标能有效果吗？</a><span class="meta"><span class="node">健康</span><span class="rb">75<small>回复</small></span><span class="date">2026-06-22</span></span><p class="snip">上周工作强度过高（白天干工作，晚上干自己项目），导致鼠标手了，太疼了，疼的持续两天握不了鼠标。  查了一下才知道原来鼠标有大小手之分？  哎，大手适合买啥鼠标才能避免鼠标手…</p></li><li><a href="https://www.v2ex.com/t/1214938" target="_blank" rel="noopener">颈椎病有啥办法吗？</a><span class="meta"><span class="node">健康</span><span class="rb">65<small>回复</small></span><span class="date">2026-05-23</span></span><p class="snip">坐标天津 24    半个月前确认颈椎曲度消失，头晕，只是简单拍了个 DR   西医就开了一堆止疼药    之后可能是受凉了，右侧肩胛骨和后颈连接处开始疼   简单动作…</p></li></ul></details>
+    </article>
+    <article class="genre">
+      <header class="genre-h">
+        <span class="genre-ic">🧑‍💼</span>
+        <div><h3>职场 / 求职 / 远程</h3><p class="essence">程序员社区的情绪晴雨表。</p></div>
+        <span class="eng-pill" title="样本中该主题平均每帖回复数">🔥 6<small>回复/帖</small></span>
+      </header>
+      <p class="desc">“这种情况该跑路吗”、晒 offer 二选一、转行、远程找工作、外包、996、被裁。社区黑话：<b>“毕业”=被裁</b>，<b>“天塌了”</b>=年后裁员季的集体焦虑。</p>
+      <p class="why"><b>为什么是 V2EX 的典型：</b>招聘求职（酷工作）是 V2EX 被外部明确识别的核心板块，连黑客都来这里伪装 recruiter 钓鱼。</p>
+      <div class="tags"><span class="tag">酷工作</span><span class="tag">职场话题</span><span class="tag">求职</span><span class="tag">外包</span><span class="tag">远程工作</span></div>
+      <details open><summary>典型 case（点击展开/收起 · 真实链接）</summary><ul class="cases"><li><a href="https://www.v2ex.com/t/1223386" target="_blank" rel="noopener">在家远程办公太容易分神了</a><span class="meta"><span class="node">职场话题</span><span class="rb">26<small>回复</small></span><span class="date">2026-06-28</span></span><p class="snip">不小心拿起手机，回过神半天就过去了😂  token 还富裕，于是顺手给自己做了个专注工具，也分享给有同样需求的小伙伴。  目前就 4 个专注场景 + 一个简单的番茄钟，对我…</p></li><li><a href="https://www.v2ex.com/t/1223005" target="_blank" rel="noopener">想&quot;白嫖&quot;一个有充裕时间的 agent 开发</a><span class="meta"><span class="node">酷工作</span><span class="rb">35<small>回复</small></span><span class="date">2026-06-26</span></span><p class="snip"># 找个朋友一起折腾个垂类 AI Agent 小项目  最近自己在捣鼓一个 AI Agent 方向的小项目，想找个同样感兴趣的人一起折腾一下。  先说清楚，这不是招聘，也不…</p></li><li><a href="https://www.v2ex.com/t/1221253" target="_blank" rel="noopener">Java 后端转行</a><span class="meta"><span class="node">求职</span><span class="rb">24<small>回复</small></span><span class="date">2026-06-18</span></span><p class="snip">33 岁 10 年 java 后端，经历大多是外包，学历统专自考本，5 月底失业，简历投了三周，要不已读不回，有的问完学历直接没下文了。   一名老老实实的小开发螺丝钉，最多…</p></li><li><a href="https://www.v2ex.com/t/1222979" target="_blank" rel="noopener">招全栈工程师（Vue3 + uni-app + Java ）｜新加坡创业团队｜社交出海产品</a><span class="meta"><span class="node">酷工作</span><span class="rb">22<small>回复</small></span><span class="date">2026-06-26</span></span><p class="snip"># 招全栈工程师（ Vue3 + uni-app + Java ）｜新加坡创业团队｜社交出海产品  大家好。  我们是一家注册于**新加坡**的创业公司，目前正在开发一款面…</p></li><li><a href="https://www.v2ex.com/t/1222295" target="_blank" rel="noopener">[求职/应届]Rust 开发方向，或全栈.或者请大佬们看看简历怎么改</a><span class="meta"><span class="node">求职</span><span class="rb">14<small>回复</small></span><span class="date">2026-06-23</span></span><p class="snip">主要是想脱离家庭，薪资能够满足我在当地的食宿就行，喜欢编程，项目主要是兴趣使然或者想解决一些我对某个应用不喜欢的地方。工作地点全国都能接受 # 个人简历  ## 基本信息 …</p></li></ul></details>
+    </article>
+    <article class="genre">
+      <header class="genre-h">
+        <span class="genre-ic">💸</span>
+        <div><h3>搞钱 / 副业 / 独立开发 / 出海</h3><p class="essence">“一个人也要把钱赚了”的实操派。</p></div>
+        <span class="eng-pill" title="样本中该主题平均每帖回复数">🔥 11<small>回复/帖</small></span>
+      </header>
+      <p class="desc">跟风开自助洗车店、可复制的小副业、独立开发怎么找到第一批用户、AI 工具月流水破万、一人公司、出海/跨境。</p>
+      <p class="why"><b>为什么是 V2EX 的典型：</b>近两年 V2EX 自建节点里“副业”常年霸榜第一，是社区心态从“打工”转向“搞钱/搞独立产品”的缩影。</p>
+      <div class="tags"><span class="tag">副业</span><span class="tag">独立开发者</span><span class="tag">一人公司</span><span class="tag">出海俱乐部</span><span class="tag">产品发布</span></div>
+      <details open><summary>典型 case（点击展开/收起 · 真实链接）</summary><ul class="cases"><li><a href="https://www.v2ex.com/t/1216096" target="_blank" rel="noopener">跟风开了一个自助洗车店</a><span class="meta"><span class="node">副业</span><span class="rb">122<small>回复</small></span><span class="date">2026-05-28</span></span><p class="snip">#### 去年看西安哥们开了之后就动心思了，行动了一波，以为可以做个安稳副业，结果，事巨多，公司一堆事，店里一堆事，还好老婆给力，帮我撑住了。  #### 总算都弄利索了，在回…</p></li><li><a href="https://www.v2ex.com/t/1213690" target="_blank" rel="noopener">具体到可复制的副业有人会分享吗？我先来两个吧</a><span class="meta"><span class="node">副业</span><span class="rb">39<small>回复</small></span><span class="date">2026-05-19</span></span><p class="snip">被裁员失业也有四个月了，一直在家呆着做副业。 分享其中一个小的副业： [利润：80 元/日]  1.需要很多小红书账号，主要是用来打广告，私聊。 2.建立链动小铺 3.找渠…</p></li><li><a href="https://www.v2ex.com/t/1220650" target="_blank" rel="noopener">来说一说 OPC 这个事到底有多难</a><span class="meta"><span class="node">独立开发者 👨‍💻</span><span class="rb">32<small>回复</small></span><span class="date">2026-06-15</span></span><p class="snip">## 一、背景  鄙人不才，三十有余，歇业在家，妄想一朝致富。回头看这些事情做的是真的越来越蠢，人教人不会，事教人一遍就会。 回头反思这些事情，也确实都是性格导致的必然事件。…</p></li><li><a href="https://www.v2ex.com/t/1221409" target="_blank" rel="noopener">你们做独立开发，用户都怎么找到的？</a><span class="meta"><span class="node">独立开发者 👨‍💻</span><span class="rb">27<small>回复</small></span><span class="date">2026-06-18</span></span><p class="snip">最近搞了个开海外 esim 卡的项目，还有办理流量卡，以及一些临时接码，感觉做得差不多，压根不知道怎么精准找到客户，这比开发难多了，有过来人给点建议吗</p></li><li><a href="https://www.v2ex.com/t/1222584" target="_blank" rel="noopener">独立开发一个月， AI 视频总结工具目前流水终于破 1 万元了</a><span class="meta"><span class="node">独立开发者 👨‍💻</span><span class="rb">24<small>回复</small></span><span class="date">2026-06-24</span></span><p class="snip"># 大家好，我是 BiliNote Pro 的开发者  这个项目最开始的想法很简单：  平时看 B 站课程、技术分享、网课、讲座，经常需要：  - 一边看 - 一边暂…</p></li></ul></details>
+    </article>
+    <article class="genre">
+      <header class="genre-h">
+        <span class="genre-ic">📈</span>
+        <div><h3>投资理财 / 加密</h3><p class="essence">晒收益、晒亏损、晒梭哈。</p></div>
+        <span class="eng-pill" title="样本中该主题平均每帖回复数">🔥 9<small>回复/帖</small></span>
+      </header>
+      <p class="desc">股票翻倍/被套、比亚迪/美股、“参考 AI 买老登股”、撸毛空投、稳定币、量化、FIRE 提前退休、监护老妈炒股。</p>
+      <p class="why"><b>为什么是 V2EX 的典型：</b>技术中产有闲钱也有风险偏好；牛熊都能在这里看到最真实的散户心态。</p>
+      <div class="tags"><span class="tag">股票</span><span class="tag">投资</span><span class="tag">区块链</span><span class="tag">web3撸毛空投</span><span class="tag">稳定币</span><span class="tag">FIRE</span></div>
+      <details open><summary>典型 case（点击展开/收起 · 真实链接）</summary><ul class="cases"><li><a href="https://www.v2ex.com/t/1222684" target="_blank" rel="noopener">生平第一次拿住翻倍的股票</a><span class="meta"><span class="node">股票</span><span class="rb">108<small>回复</small></span><span class="date">2026-06-25</span></span><p class="snip">以前看大佬们晒各种翻倍，5 倍 10 倍股  我自己也买过不少翻倍股，但是要么是很小的仓位，要么是仓位大了，涨了十几个点就卖了  但是这次终于把握住一次机会了，4 月份 2…</p></li><li><a href="https://www.v2ex.com/t/1222790" target="_blank" rel="noopener">买美股一年了 为什么还是赚不到钱</a><span class="meta"><span class="node">股票</span><span class="rb">40<small>回复</small></span><span class="date">2026-06-25</span></span><p class="snip">感觉主要原因是亏损的票没有果断割肉，磨几个月回本就卖了。去年买了 AMD ，GOOGLE ，NVDA ，都没有拿住，现在回头一看，全部翻倍了。反而是去年的联合健康、铜矿，因为抄到底…</p></li><li><a href="https://www.v2ex.com/t/1223045" target="_blank" rel="noopener">比亚迪股票这太惨了</a><span class="meta"><span class="node">投资</span><span class="rb">35<small>回复</small></span><span class="date">2026-06-26</span></span><p class="snip">好多年没买股票了，前段时间 100 元左右买进了比亚迪股票，一直跌到现在，都没有回调过，这企业这么差吗？</p></li><li><a href="https://www.v2ex.com/t/1223043" target="_blank" rel="noopener">老妈炒股 天天亏钱 有什么监护人制度可以制止?</a><span class="meta"><span class="node">投资</span><span class="rb">33<small>回复</small></span><span class="date">2026-06-26</span></span><p class="snip">玩了也有 3 4 年了 一开始 亏几千几万 然后想赚回本 本金放大 越来越亏 现在动不动十万二十万一天 偶尔运气好赚个几万, 没两天又亏回去  每次劝几句就开始暴跳如雷…</p></li><li><a href="https://www.v2ex.com/t/1223259" target="_blank" rel="noopener">参考 AI 的指导，我开始买老登股</a><span class="meta"><span class="node">股票</span><span class="rb">19<small>回复</small></span><span class="date">2026-06-27</span></span><p class="snip">今年老登股熊市，跌了又跌，开始有投资价值了。与 AI 聊了一下，打算买入以下品种，涨就做短线，不涨就做长线。  中国神华 中远海控 美的集团 电投能源 银行（通过基金持…</p></li></ul></details>
+    </article>
+    <article class="genre">
+      <header class="genre-h">
+        <span class="genre-ic">🧧</span>
+        <div><h3>薅羊毛 / 优惠 / 二手 / 信用卡</h3><p class="essence">V2EX 的“省钱”实用主义底色。</p></div>
+        <span class="eng-pill" title="样本中该主题平均每帖回复数">🔥 5<small>回复/帖</small></span>
+      </header>
+      <p class="desc">云闪付发票抽奖、半年免费 Apple Music、微软白嫖肯德基礼品卡、二手交易、信用卡羊毛。</p>
+      <p class="why"><b>为什么是 V2EX 的典型：</b>“薅羊毛”是站内自建节点的常青藤，理性消费与“占便宜”在这里毫不冲突。</p>
+      <div class="tags"><span class="tag">薅羊毛</span><span class="tag">优惠信息</span><span class="tag">二手交易</span><span class="tag">信用卡</span><span class="tag">海淘</span></div>
+      <details open><summary>典型 case（点击展开/收起 · 真实链接）</summary><ul class="cases"><li><a href="https://www.v2ex.com/t/1222369" target="_blank" rel="noopener">微软下血本了，白嫖麦当劳、肯德基 20 元礼品卡！</a><span class="meta"><span class="node">优惠信息</span><span class="rb">20<small>回复</small></span><span class="date">2026-06-23</span></span><p class="snip">这次「微软积分计划」又来新活动了，大大降低了兑换门槛。  一句话解释：使用 Bing 搜索 5 天就能兑换礼品卡(亲测已兑换成功)！  ![]( https://files…</p></li><li><a href="https://www.v2ex.com/t/1192364" target="_blank" rel="noopener">[云闪付] 发票抽奖大羊毛</a><span class="meta"><span class="node">薅羊毛</span><span class="rb">45<small>回复</small></span><span class="date">2026-02-12</span></span><p class="snip">云闪付 - 发票抽奖 - 根据发票主体选择地点  支持：盒马、山姆、奈雪、朴朴、中石油、迪卡侬等等  注意： 1.最好是开票半小时以后上传 2.开成接近 100 块一张…</p></li><li><a href="https://www.v2ex.com/t/1193375" target="_blank" rel="noopener">中行储蓄卡羊毛 最高 88</a><span class="meta"><span class="node">薅羊毛</span><span class="rb">30<small>回复</small></span><span class="date">2026-02-21</span></span><p class="snip">中行 app 首页-中部 bannerz 中行惠出游-右上角-支付领券中心-下面猜美食中大奖，答对 3 个就能抽，op 抽到了 88 ，微信 44 支付宝 44 ，充了话费</p></li><li><a href="https://www.v2ex.com/t/1195712" target="_blank" rel="noopener">最后 1 天：免费领取半年 Apple Music 订阅会员、无广告、纯免费</a><span class="meta"><span class="node">薅羊毛</span><span class="rb">27<small>回复</small></span><span class="date">2026-03-04</span></span><p class="snip">Apple Music 免费领取半年订阅会员活动到 3 月 5 日截止，还没领取的 V 友可以领取一波。   ![]( https://i.v2ex.co/8V5OBgJD.…</p></li></ul></details>
+    </article>
+    <article class="genre">
+      <header class="genre-h">
+        <span class="genre-ic">🍎</span>
+        <div><h3>Apple / 硬件 / 数码</h3><p class="essence">独立 tab 级别的存在，硬件党聚集地。</p></div>
+        <span class="eng-pill" title="样本中该主题平均每帖回复数">🔥 18<small>回复/帖</small></span>
+      </header>
+      <p class="desc">苹果涨价“心态炸了紧急补仓”、PDD 百亿补贴买 iPhone 翻车、墨水屏/Kindle 推荐、macOS 清理软件、机械键盘。</p>
+      <p class="why"><b>为什么是 V2EX 的典型：</b>Apple 是 V2EX 首页 11 个 tab 里唯一以单一品牌命名的——足见其分量。</p>
+      <div class="tags"><span class="tag">Apple</span><span class="tag">macOS</span><span class="tag">iPhone</span><span class="tag">硬件</span><span class="tag">显示器</span></div>
+      <details open><summary>典型 case（点击展开/收起 · 真实链接）</summary><ul class="cases"><li><a href="https://www.v2ex.com/t/1222800" target="_blank" rel="noopener">感谢大家帮忙公测，现已上架国区 App Store（送年度会员）🎉</a><span class="meta"><span class="node">iPhone</span><span class="rb">101<small>回复</small></span><span class="date">2026-06-25</span></span><p class="snip">接上篇帖子[新写的软件开始公测啦，送永久会员🎉]( https://v2ex.com/t/1221623#reply16)，截止目前公测用户已经 657 个了，感谢大家的支持。 …</p></li><li><a href="https://www.v2ex.com/t/1220430" target="_blank" rel="noopener">大家还有用墨水屏吗， kindle 推荐哪个版本</a><span class="meta"><span class="node">硬件</span><span class="rb">82<small>回复</small></span><span class="date">2026-06-15</span></span><p class="snip">最近想买一个墨水屏来用，但是不喜欢太大的，主流的两个小墨水屏阅星瞳和 eego 的开放系统又迟迟不发货，所以我想买一个 kindle 然后自己刷一个系统来用微信读书，大家有什么好的…</p></li><li><a href="https://www.v2ex.com/t/1223268" target="_blank" rel="noopener">PDD 百亿补贴发了个拆封 iPhone</a><span class="meta"><span class="node">iPhone</span><span class="rb">50<small>回复</small></span><span class="date">2026-06-27</span></span><p class="snip">昨天看到 Apple 全系涨价之后，只有 iPhone 17 系没涨，感觉等 18 大概率会涨价，然后索性就下在 PDD 上下单了 iPhone 17  顺丰非常效率，今天上午…</p></li><li><a href="https://www.v2ex.com/t/1222690" target="_blank" rel="noopener">macOS 上有什么比较好用的清理软件</a><span class="meta"><span class="node">macOS</span><span class="rb">44<small>回复</small></span><span class="date">2026-06-25</span></span><p class="snip">### 如题  就是 CleanMyMac 太贵了，AppCleaner 又只能卸载软件，不能清理其它的残余  想知道各位大佬都是用什么方法去清 Mac 上面的垃圾的 o.…</p></li><li><a href="https://www.v2ex.com/t/1223129" target="_blank" rel="noopener">apple 涨价，心态炸了，紧急补仓！</a><span class="meta"><span class="node">Apple</span><span class="rb">38<small>回复</small></span><span class="date">2026-06-26</span></span><p class="snip">apple 涨价，昨天晚上看到消息，心态炸了，因为月初要买 M5max 128+2T 没买成，我媳妇有 85 折，想着等 M6 的毕竟只要等 3 个月；  然后喝了口咖啡清醒了…</p></li></ul></details>
+    </article>
+    <article class="genre">
+      <header class="genre-h">
+        <span class="genre-ic">🪜</span>
+        <div><h3>科学上网 / 网络折腾</h3><p class="essence">程序员社区一个心照不宣的常驻主题。</p></div>
+        <span class="eng-pill" title="样本中该主题平均每帖回复数">🔥 8<small>回复/帖</small></span>
+      </header>
+      <p class="desc">“宽带症候群”、梯子突然坏了、vless+reality、搬瓦工一个月换三次 IP、求推荐机场、世界杯直播虚假 4K——以及戏称全世界 bug 都汇集于此的“全球工单系统”。</p>
+      <p class="why"><b>为什么是 V2EX 的典型：</b>V2EX 本身被 GFW 屏蔽，用户对网络链路天然敏感，“今天能直连吗”已成官方认证的月经帖。</p>
+      <div class="tags"><span class="tag">宽带症候群</span><span class="tag">VPS</span><span class="tag">全球工单系统</span><span class="tag">加速器</span><span class="tag">机场</span></div>
+      <details open><summary>典型 case（点击展开/收起 · 真实链接）</summary><ul class="cases"><li><a href="https://www.v2ex.com/t/1223114" target="_blank" rel="noopener">科学上网的疑问</a><span class="meta"><span class="node">宽带症候群</span><span class="rb">81<small>回复</small></span><span class="date">2026-06-26</span></span><p class="snip">现在的环境是爱快主路由，挂旁路由 immt+nikki 。手动指定网关和 DNS 到旁路由。nikki 是直接用的机场的配置文件，大部分情况都用的好好的，但是偶尔会抽风，比如淘宝打…</p></li><li><a href="https://www.v2ex.com/t/1223236" target="_blank" rel="noopener">今年 6 月是怎么了，搬瓦工已经换了三次 IP 了</a><span class="meta"><span class="node">VPS</span><span class="rb">20<small>回复</small></span><span class="date">2026-06-26</span></span><p class="snip">Bandwagonhost Created: 2019-05-26</p></li><li><a href="https://www.v2ex.com/t/1222759" target="_blank" rel="noopener">今天大家的梯子有问题吗?我的今天突然都没有办法用了,服务器能 PING 通,无法上网</a><span class="meta"><span class="node">宽带症候群</span><span class="rb">17<small>回复</small></span><span class="date">2026-06-25</span></span><p class="snip">今天大家的梯子有问题吗?我的今天突然都没有办法用了,美国服务器能 PING 通,无法上网</p></li><li><a href="https://www.v2ex.com/t/1221552" target="_blank" rel="noopener">世界杯直播各种明目张胆虚假宣传 4K（实际 1080p 低码率低帧率）</a><span class="meta"><span class="node">全球工单系统</span><span class="rb">16<small>回复</small></span><span class="date">2026-06-19</span></span><p class="snip">https://i.v2ex.co/N9ovG45x.jpeg  小红书也是</p></li><li><a href="https://www.v2ex.com/t/1223188" target="_blank" rel="noopener">上海电信小黑屋问题，重新注销宽带在安装，还存在限速吗。</a><span class="meta"><span class="node">宽带症候群</span><span class="rb">15<small>回复</small></span><span class="date">2026-06-26</span></span><p class="snip">前景提要： https://www.v2ex.com/t/1221645?p=1#reply4 https://www.v2ex.com/t/1215412?p=1#reply22…</p></li></ul></details>
+    </article>
+    <article class="genre">
+      <header class="genre-h">
+        <span class="genre-ic">🛠️</span>
+        <div><h3>分享创造 / 分享发现 / 奇思妙想</h3><p class="essence">V2EX 版的 “Show HN”。</p></div>
+        <span class="eng-pill" title="样本中该主题平均每帖回复数">🔥 4<small>回复/帖</small></span>
+      </header>
+      <p class="desc">自制终端工具、投屏 GUI、开发者 Newsletter、中转站踩坑总结、服务停运预警（如 LeanCloud 终止服务）。</p>
+      <p class="why"><b>为什么是 V2EX 的典型：</b>“分享创造”是社区最受尊敬的内容类型，全站历史最高赞帖之一就是个人开发的截图工具 Snipaste。</p>
+      <div class="tags"><span class="tag">分享创造</span><span class="tag">分享发现</span><span class="tag">奇思妙想</span><span class="tag">App 推荐</span></div>
+      <details open><summary>典型 case（点击展开/收起 · 真实链接）</summary><ul class="cases"><li><a href="https://www.v2ex.com/t/1223359" target="_blank" rel="noopener">终端工作区：从 WindTerm 到 NyaTerm</a><span class="meta"><span class="node">分享创造</span><span class="rb">26<small>回复</small></span><span class="date">2026-06-27</span></span><p class="snip"># NyaTerm：一个受 WindTerm 启发的开源远程终端工作区  项目地址： https://github.com/nyakang/nyaterm  官网： htt…</p></li><li><a href="https://www.v2ex.com/t/1223260" target="_blank" rel="noopener">继新浪云后。LeanCloud 也终止服务 了</a><span class="meta"><span class="node">分享发现</span><span class="rb">10<small>回复</small></span><span class="date">2026-06-27</span></span><p class="snip">[重要提醒]  LeanCloud 将于 2027 年 1 月 12 日全面终止服务，届时所有数据将依法销毁且无法恢复。请于此日期前尽快完成数据备份与迁移，迁移后可申请账户余额退款…</p></li><li><a href="https://www.v2ex.com/t/1223382" target="_blank" rel="noopener">scrcpy 投屏助手：不重新打包 scrcpy、只做中文外壳的投屏 GUI（Win）</a><span class="meta"><span class="node">分享创造</span><span class="rb">9<small>回复</small></span><span class="date">2026-06-27</span></span><p class="snip">scrcpy 很好用，但命令行劝退普通用户。我用一个单文件脚本给它套了层全中文 GUI ，免安装、双击即用。  ![scrcpy 投屏助手界面]( https://img.ne…</p></li><li><a href="https://www.v2ex.com/t/1223211" target="_blank" rel="noopener">世界杯你买了吗？中了多少？赔了多少？交流经验</a><span class="meta"><span class="node">分享发现</span><span class="rb">8<small>回复</small></span><span class="date">2026-06-26</span></span><p class="snip"></p></li></ul></details>
+    </article>
+    <article class="genre">
+      <header class="genre-h">
+        <span class="genre-ic">🏙️</span>
+        <div><h3>生活 / 问与答 / 城市</h3><p class="essence">什么都问，什么都聊。</p></div>
+        <span class="eng-pill" title="样本中该主题平均每帖回复数">🔥 20<small>回复/帖</small></span>
+      </header>
+      <p class="desc">男士洗面奶用啥、第一次去丈母娘家带什么、买房纠结地段还是品质、笔记本要不要外接显示器、各城市落脚。</p>
+      <p class="why"><b>为什么是 V2EX 的典型：</b>“问与答(qna)”是全站最活跃节点之一；生活化内容占比之高，正是 V2EX 区别于纯技术社区的特征。</p>
+      <div class="tags"><span class="tag">问与答</span><span class="tag">生活</span><span class="tag">城市</span><span class="tag">买买买</span><span class="tag">租房</span></div>
+      <details open><summary>典型 case（点击展开/收起 · 真实链接）</summary><ul class="cases"><li><a href="https://www.v2ex.com/t/1223282" target="_blank" rel="noopener">曾经倾力帮我的学长，如今再也不回消息。</a><span class="meta"><span class="node">生活</span><span class="rb">151<small>回复</small></span><span class="date">2026-06-27</span></span><p class="snip">想跟大家倾诉一下心里的困惑。  有一位学长，从前真心提携我，给了我很多宝贵建议，大大小小帮过我不少忙，我一直心怀感激，平时逢年过节也会送上祝福。  这几年我主动给他发消息，…</p></li><li><a href="https://www.v2ex.com/t/1223399" target="_blank" rel="noopener">6 年前的洗面奶用完了，现在男的都用啥</a><span class="meta"><span class="node">问与答</span><span class="rb">65<small>回复</small></span><span class="date">2026-06-28</span></span><p class="snip">rt 男士洗面奶   爱出油洗完涩涩的最好</p></li><li><a href="https://www.v2ex.com/t/1223109" target="_blank" rel="noopener">买房：纠结品质，还是地段</a><span class="meta"><span class="node">生活</span><span class="rb">36<small>回复</small></span><span class="date">2026-06-26</span></span><p class="snip">山东省潍坊市，三线城市，目前打算在奎文区和高新区买房。    1. 市中心旁边，辰龙天玺城有回迁楼栋，但是品质差一些。  2. 往东 7 公里，高新区东方名郡品质好一些，但是距离市…</p></li><li><a href="https://www.v2ex.com/t/1223304" target="_blank" rel="noopener">第一次去丈母娘家，带什么去啊</a><span class="meta"><span class="node">生活</span><span class="rb">32<small>回复</small></span><span class="date">2026-06-27</span></span><p class="snip">和女友谈了两年了，大家都是普通家庭，快订婚了，第一次正式去对方家里拜访，求问有经验的佬友买点什么合适啊</p></li><li><a href="https://www.v2ex.com/t/1223388" target="_blank" rel="noopener">大家在家的笔记本会外接显示器吗？</a><span class="meta"><span class="node">问与答</span><span class="rb">29<small>回复</small></span><span class="date">2026-06-28</span></span><p class="snip"></p></li></ul></details>
+    </article>
+    <article class="genre">
+      <header class="genre-h">
+        <span class="genre-ic">🐟</span>
+        <div><h3>消费降级 / 摸鱼 / 躺平 / 发疯</h3><p class="essence">V2EX 的精神状态与时代情绪。</p></div>
+        <span class="eng-pill" title="样本中该主题平均每帖回复数">🔥 26<small>回复/帖</small></span>
+      </header>
+      <p class="desc">“分享你独特的摸鱼方式”、周一先摸一上午鱼下午再 push codex、躺平摆烂、消费降级、发疯文学。</p>
+      <p class="why"><b>为什么是 V2EX 的典型：</b>V2EX 自我认证“专业摸鱼网站”——周末发帖量肉眼可见地下降，是“摸鱼实锤”。</p>
+      <div class="tags"><span class="tag">摸鱼🐟</span><span class="tag">躺平摆烂</span><span class="tag">消费降级</span><span class="tag">发疯</span></div>
+      <details open><summary>典型 case（点击展开/收起 · 真实链接）</summary><ul class="cases"><li><a href="https://www.v2ex.com/t/1194470" target="_blank" rel="noopener">[抽奖] 分享你独特的摸鱼方式，互通有无</a><span class="meta"><span class="node">摸鱼🐟</span><span class="rb">169<small>回复</small></span><span class="date">2026-02-27</span></span><p class="snip">今天是第一天上班，十分不想干活，那些年前说年后再干的工作都堆上来了，但还是不想干。    虽然工作繁忙，但是怎么能阻挡得了想摸鱼的心呢。   **「需求是做不完的，生活是自…</p></li><li><a href="https://www.v2ex.com/t/1207111" target="_blank" rel="noopener">重大决定：周一先摸一上午鱼，下午再狠狠 push codex 干活。</a><span class="meta"><span class="node">摸鱼🐟</span><span class="rb">20<small>回复</small></span><span class="date">2026-04-20</span></span><p class="snip">进度已黑   https://i.imgur.com/cjLkrRo.png</p></li><li><a href="https://www.v2ex.com/t/1216483" target="_blank" rel="noopener">摸鱼出个对子，大家玩玩</a><span class="meta"><span class="node">摸鱼🐟</span><span class="rb">15<small>回复</small></span><span class="date">2026-05-29</span></span><p class="snip">诗书礼易度春秋</p></li></ul></details>
+    </article>
+    <article class="genre">
+      <header class="genre-h">
+        <span class="genre-ic">✈️</span>
+        <div><h3>润学 / 数字游民 / 移民签证</h3><p class="essence">“要不要走、怎么走”的长期议题。</p></div>
+        <span class="eng-pill" title="样本中该主题平均每帖回复数">🔥 26<small>回复/帖</small></span>
+      </header>
+      <p class="desc">润（移民/出海）、数字游民、签证、海外落脚。虽是小节点但单帖讨论极热，且与“是否润”在职场/民生帖里反复交织。</p>
+      <p class="why"><b>为什么是 V2EX 的典型：</b>“要不要润”是 V2EX 月经帖里立场最分裂的一类，常年“润派 vs 留派”对线。</p>
+      <div class="tags"><span class="tag">润学</span><span class="tag">数字游民</span><span class="tag">签证</span><span class="tag">移民</span></div>
+      <details open><summary>典型 case（点击展开/收起 · 真实链接）</summary><ul class="cases"></ul></details>
+    </article>
+</section>
+
+<section id="chart"><div class="sec-h"><span class="num">03</span><h2>“引爆力”排行：哪类帖最容易炸</h2></div>
+<p class="sec-sub">按样本“平均回复/帖”排序。一个反直觉的结论：在一个技术社区里，<b>情感、健康、人生</b>类帖子的单帖讨论度，远高于 AI 和编程。</p>
+<div class="card">
+<div class="bar-row"><span class="bar-label">AI 浪潮 / 大模型工具</span><span class="bar-track"><span class="bar-fill" style="width:9%"></span></span><span class="bar-val">9 <small>回复/帖</small></span></div><div class="bar-row"><span class="bar-label">技术问答 / 编程语言</span><span class="bar-track"><span class="bar-fill" style="width:8%"></span></span><span class="bar-val">8 <small>回复/帖</small></span></div><div class="bar-row"><span class="bar-label">薅羊毛 / 优惠 / 二手 / 信用卡</span><span class="bar-track"><span class="bar-fill" style="width:5%"></span></span><span class="bar-val">5 <small>回复/帖</small></span></div><div class="bar-row"><span class="bar-label">职场 / 求职 / 远程</span><span class="bar-track"><span class="bar-fill" style="width:6%"></span></span><span class="bar-val">6 <small>回复/帖</small></span></div><div class="bar-row"><span class="bar-label">Apple / 硬件 / 数码</span><span class="bar-track"><span class="bar-fill" style="width:18%"></span></span><span class="bar-val">18 <small>回复/帖</small></span></div><div class="bar-row"><span class="bar-label">投资理财 / 加密</span><span class="bar-track"><span class="bar-fill" style="width:9%"></span></span><span class="bar-val">9 <small>回复/帖</small></span></div><div class="bar-row"><span class="bar-label">搞钱 / 副业 / 独立开发 / 出海</span><span class="bar-track"><span class="bar-fill" style="width:11%"></span></span><span class="bar-val">11 <small>回复/帖</small></span></div><div class="bar-row"><span class="bar-label">科学上网 / 网络折腾</span><span class="bar-track"><span class="bar-fill" style="width:7%"></span></span><span class="bar-val">8 <small>回复/帖</small></span></div><div class="bar-row"><span class="bar-label">分享创造 / 分享发现 / 奇思妙想</span><span class="bar-track"><span class="bar-fill" style="width:4%"></span></span><span class="bar-val">4 <small>回复/帖</small></span></div><div class="bar-row"><span class="bar-label">生活 / 问与答 / 城市</span><span class="bar-track"><span class="bar-fill" style="width:19%"></span></span><span class="bar-val">20 <small>回复/帖</small></span></div><div class="bar-row"><span class="bar-label">情感 / 人生树洞</span><span class="bar-track"><span class="bar-fill" style="width:79%"></span></span><span class="bar-val">80 <small>回复/帖</small></span></div><div class="bar-row"><span class="bar-label">健康 / 身心</span><span class="bar-track"><span class="bar-fill" style="width:63%"></span></span><span class="bar-val">65 <small>回复/帖</small></span></div><div class="bar-row"><span class="bar-label">消费降级 / 摸鱼 / 躺平 / 发疯</span><span class="bar-track"><span class="bar-fill" style="width:26%"></span></span><span class="bar-val">26 <small>回复/帖</small></span></div><div class="bar-row"><span class="bar-label">润学 / 数字游民 / 移民签证</span><span class="bar-track"><span class="bar-fill" style="width:25%"></span></span><span class="bar-val">26 <small>回复/帖</small></span></div>
+<div class="callout" style="margin-bottom:0"><b>怎么读这张图：</b>AI / 技术类<b>数量多但偏“信息交换”</b>（问完即走，回复有限）；情感 / 健康 / 摸鱼 / 润学类<b>数量少但极易引爆</b>（人人都有话说）。V2EX 的“热榜”因此长期被生活/情感帖占据头部。</div>
+</div>
+</section>
+
+<section id="monthly"><div class="sec-h"><span class="num">04</span><h2>月经帖图鉴：反复出现的固定节目</h2></div>
+<p class="sec-sub">“月经帖”是 V2EX 自创术语（每隔一阵必然重现）。没有官方权威清单，但社区高度公认下面这些类型——部分已被官方收进 <code>monthly</code> 节点。</p>
+<div class="grid2"><div class="mcard"><h4>有没有女的？</h4><p>“玩 V2 有女的吗，是不是全男的感觉”——被官方收进 monthly 节点的头号月经帖。</p><a href="https://www.v2ex.com/t/1185966" target="_blank" rel="noopener">查看 ↗</a></div><div class="mcard"><h4>今天能直连吗 / 被墙了吗</h4><p>“V 站可以直连了？”网络一抽风就刷一波。</p><a href="https://www.v2ex.com/t/1188713" target="_blank" rel="noopener">查看 ↗</a></div><div class="mcard"><h4>求推荐机场</h4><p>“大佬们有没有推荐的机场？”——梯子党的固定节目。</p><a href="https://www.v2ex.com/t/1192570" target="_blank" rel="noopener">查看 ↗</a></div><div class="mcard"><h4>晒 offer / offer 二选一</h4><p>“offer 二选一，求 V 友建议”，附薪资包，求决策。</p><a href="https://www.v2ex.com/t/1169219" target="_blank" rel="noopener">查看 ↗</a></div><div class="mcard"><h4>天塌了（年后裁员季）</h4><p>“年后第一次逛 v2ex，天塌了”——已成职场焦虑梗。</p><a href="https://www.v2ex.com/t/1197334" target="_blank" rel="noopener">查看 ↗</a></div><div class="mcard"><h4>“毕业”了（被裁/离职体）</h4><p>“离职的风吹到了我身上，毕业啦”——“毕业=被裁”是社区黑话。</p><a href="https://www.v2ex.com/t/1220553" target="_blank" rel="noopener">查看 ↗</a></div><div class="mcard"><h4>友链互换</h4><p>“(月经贴) 博客求互换一波友链”，独立博客主固定动作。</p><a href="https://www.v2ex.com/t/691291" target="_blank" rel="noopener">查看 ↗</a></div><div class="mcard"><h4>月经帖元讨论</h4><p>连“月经帖该怎么发”本身都是一个反复出现的元讨论。</p><a href="https://www.v2ex.com/t/127412" target="_blank" rel="noopener">查看 ↗</a></div></div>
+</section>
+
+<section id="memes"><div class="sec-h"><span class="num">05</span><h2>梗与黑话小词典</h2></div>
+<p class="sec-sub">读懂这些，才算看懂 V2EX 的语气。很多梗已经被官方“收编”成正式节点。</p>
+<div class="grid2"><div class="meme"><h4>全球工单系统 <a href="https://www.v2ex.com/go/gts" target="_blank" rel="noopener">↗</a></h4><p>V2EX 最著名的梗，已被官方收编为正式节点(gts，逾 1 万帖)。戏称全世界产品的 bug 工单都汇集到 V2EX——用户在这里 @ 各家厂商吐槽故障。</p></div><div class="meme"><h4>摸鱼🐟 <a href="https://www.v2ex.com/go/moyu" target="_blank" rel="noopener">↗</a></h4><p>也成了正式节点，header 写着“需求是做不完的，生活才是自己的”。V2EX 自认“专业摸鱼网站”。</p></div><div class="meme"><h4>铜币 / 签到 <a href="https://www.v2ex.com/help/currency" target="_blank" rel="noopener">↗</a></h4><p>官方游戏化货币（铜/银/金）。注册送 1000 铜币，发帖回复都消耗，每日签到递减——催生“被迫发帖讨要铜币”的梗。</p></div><div class="meme"><h4>水深火热 <a href="https://www.v2ex.com/go/flamewar" target="_blank" rel="noopener">↗</a></h4><p>规模最大的“元节点”(逾 1.5 万帖)：吵架引战的帖子会被管理员移到这里，且“不细看谁对谁错”。</p></div><div class="meme"><h4>纯好奇 / 不是… </h4><p>“纯好奇：为什么国内公司都用开放式工位”——“纯好奇”是 V2EX 钓鱼引战的经典前缀。</p></div><div class="meme"><h4>润 / 润学 <a href="https://www.v2ex.com/go/run" target="_blank" rel="noopener">↗</a></h4><p>“要不要润”是立场最分裂的月经议题，常年“润派 vs 留派”对线。</p></div><div class="meme"><h4>迫于… </h4><p>“迫于生计/迫于压力”出二手——疫情后在二手交易节点流行起来的固定句式。</p></div><div class="meme"><h4>楼主 / 沙发 / 板凳 </h4><p>中文论坛盖楼黑话，配合铜币（回帖赚楼主转来的铜币）形成“抢沙发=抢早回”文化。</p></div></div>
+</section>
+
+<section id="schools"><div class="sec-h"><span class="num">06</span><h2>已经有人怎么给 V2EX 分类 / 分析？</h2></div>
+<p class="sec-sub">你的第二个问题——是的，很多人做过。可归为四大流派。核心发现：<b>第三方几乎都不做语义级主题分类，而是直接复用官方的“节点 + 回复数”。</b></p>
+
+    <div class="school">
+      <div class="school-h"><span class="school-code">A</span><div><h3>硬数据派：爬全站 + SQL + 词云</h3><p>用爬虫把 V2EX 全站灌进数据库，再按节点/时间/词频做统计。这是中文圈 V2EX 内容分析的“底座”。</p></div></div>
+      <ul class="srcs"><li><div class="src-h"><a href="https://github.com/oldshensheep/v2ex_scrapy" target="_blank" rel="noopener">oldshensheep/v2ex_scrapy</a><span class="src-meta">GitHub · ~274★</span></div><p>全站爬虫 + 开源 SQLite（约 80 万帖 / 1090 万评论 / 19 万用户）。附 query.sql 与图表子项目，可直接复现“节点统计 / 词云 / 用户排行”。</p></li><li><div class="src-h"><a href="https://www.v2ex.com/t/954480" target="_blank" rel="noopener">《写了个爬虫，爬了本站所有帖子…公开数据库，开源》</a><span class="src-meta">V2EX 帖 · 站长 Livid 回应</span></div><p>上面那套数据集的发布帖，是中文圈关于 V2EX 数据分析最权威的一手帖。结论：最活跃节点是 问与答(qna) 与 二手/综合(all4all)。</p></li><li><div class="src-h"><a href="https://vastzh.com/blog/v2ex_topic/" target="_blank" rel="noopener">超级浩码：上周 v2ex 发了个帖子火了，顺便观察了一下…</a><span class="src-meta">博客 · ⚠️ Cloudflare 拦截</span></div><p>三段时期词云（全量/疫情后/ChatGPT 后）+ 按小时发帖分布 + 四类 Top10。结论：词频全是程序员词、回复≫发帖（看热闹）、上班时段是高峰（摸鱼）。原站打不开，可查 Wayback 快照。</p></li><li><div class="src-h"><a href="https://github.com/xiyouMc/V2EX_Spider" target="_blank" rel="noopener">xiyouMc/V2EX_Spider</a><span class="src-meta">GitHub</span></div><p>抓首页主题的结构化字段（作者/所属节点/最后回复…），“所属节点”就是天然的归类主键。</p></li></ul>
+    </div>
+    <div class="school">
+      <div class="school-h"><span class="school-code">B</span><div><h3>AI 语义派：用大模型给热帖归纳主题 + 情绪</h3><p>不靠词频，而是让大模型读当天热帖+评论，归纳成“主题阵营”和“情绪基调”。是最接近“内容主题分类”的一派。</p></div></div>
+      <ul class="srcs"><li><div class="src-h"><a href="https://jasjojo.com/posts/2026-03-18-v2ex-daily-observation/" target="_blank" rel="noopener">jasjojo《V2EX 每日观察》</a><span class="src-meta">博客 · 每日更新 · ✅已核验</span></div><p>把每日热帖压成四组二元对立主题：<b>民生焦虑 vs 乐观现实 / 技术工具 vs 人文关怀 / 职场困境 vs 个体突围 / 消费理性 vs 技术尝鲜</b>，并把评论按“润派/留派/务实派”分阵营。最系统的语义分类范例。</p></li><li><div class="src-h"><a href="https://github.com/Terence699/daily-tech-news" target="_blank" rel="noopener">Terence699/daily-tech-news</a><span class="src-meta">GitHub</span></div><p>V2EX+HN+RSS 跨源，AI 重新按“今日必读 / 趋势与解读 / 工具与深读”三段式归类。</p></li><li><div class="src-h"><a href="https://github.com/noobakong/v2ex-hot" target="_blank" rel="noopener">noobakong/v2ex-hot</a><span class="src-meta">GitHub · Claude Code Skill</span></div><p>在终端刷 V2EX 热榜、按❤️排序拉回复、AI 总结讨论亮点——与本次调研同形态的工具。</p></li></ul>
+    </div>
+    <div class="school">
+      <div class="school-h"><span class="school-code">C</span><div><h3>榜单 / 热度归档派：按“评论数 × 节点 × 时间”切片</h3><p>绝大多数“V2EX 每日热帖”项目都不做语义分类，而是直接复用官方两个原生信号：<b>节点</b>（归类）+ <b>回复数</b>（排名），每小时/每天抓一次归档成 Markdown。</p></div></div>
+      <ul class="srcs"><li><div class="src-h"><a href="https://github.com/v2hot/awesome-v2ex-tips" target="_blank" rel="noopener">v2hot/awesome-v2ex-tips</a><span class="src-meta">GitHub · ~147★</span></div><p>给新手的 V2EX 秘籍，按使用场景人工归类，并列出“有趣的节点”作为内容入口（分享创造/分享发现/水深火热/全球工单系统）。</p></li><li><div class="src-h"><a href="https://github.com/lonnyzhang423/v2ex-hot-hub" target="_blank" rel="noopener">lonnyzhang423/v2ex-hot-hub</a><span class="src-meta">GitHub · ~57★（多 fork）</span></div><p>GitHub Actions 每小时抓热议、按天归档成 Markdown（标题+节点+评论数）。SnailDev 等多个 fork。</p></li><li><div class="src-h"><a href="https://github.com/domytest/v2ex-daily-hot-topic" target="_blank" rel="noopener">domytest/v2ex-daily-hot-topic</a><span class="src-meta">GitHub · 2020 至今</span></div><p>最清晰地展示了榜单数据模型：<code>序号. [标题](链接) `N条评论` `节点名`</code>。节点=官方分类，第三方直接沿用。</p></li><li><div class="src-h"><a href="https://github.com/jackwener/v2ex-digest" target="_blank" rel="noopener">jackwener/v2ex-digest</a><span class="src-meta">GitHub · HN-like 评分</span></div><p>少数自建排名算法的项目：用类 Hacker News 的时间衰减评分代替单纯评论数，支持按节点抓 TopN。</p></li><li><div class="src-h"><a href="https://github.com/jiacai2050/mofish" target="_blank" rel="noopener">jiacai2050/mofish（摸鱼）</a><span class="src-meta">GitHub</span></div><p>抓 V2EX + HN 热帖、AI 摘要、多渠道推送。数据源就是官方 topics/hot.json。</p></li><li><div class="src-h"><a href="https://global.v2ex.com/t/1186082" target="_blank" rel="noopener">czhen：V 站最热自建节点 Top10</a><span class="src-meta">V2EX 帖 · ✅已核验</span></div><p>爬统计用户自建节点的热度排行：<b>副业89 / Vibe Coding38 / 股票 / 观鸟 / 吃瓜 / Claude Code…</b> 是“大家在自建什么话题”的真实快照。</p></li><li><div class="src-h"><a href="https://www.v2ex.com/t/843588" target="_blank" rel="noopener">V2EX 爆贴爬虫（吃瓜预警）</a><span class="src-meta">V2EX 帖 · ✅已核验</span></div><p>把“爆贴/吃瓜”量化为评论增速阈值（5 分钟 10 评论…），第一时间捕捉职场大瓜。</p></li><li><div class="src-h"><a href="https://github.com/Mayandev/hacker-feeds-cli" target="_blank" rel="noopener">多平台热榜聚合</a><span class="src-meta">hacker-feeds-cli ~160★ / TopList-python ~69★ / hotfish / Hotnews-pub</span></div><p>把 V2EX 和知乎/微博/HN/GitHub 并列成一个“站点级”热榜，V2EX 只是其中一个 tab。</p></li></ul>
+    </div>
+    <div class="school">
+      <div class="school-h"><span class="school-code">D</span><div><h3>用户画像 / 检索 / 客户端派：给人打标签、给内容建索引</h3><p>不分析“帖子”而分析“人”，或把内容做成可检索/可重排的产品。</p></div></div>
+      <ul class="srcs"><li><div class="src-h"><a href="https://www.v2ex.com/t/1199967" target="_blank" rel="noopener">V2EX 用户画像 / 成分分析器</a><span class="src-meta">V2EX 帖 · portrait.v2net.xyz · ✅已核验</span></div><p>输入任意用户名→抓近期发帖回帖→大模型按 10 维（技术力/消费力/情绪稳定/影响力/真实度…）打分 + 毒舌人格标签。另有油猴版“成分分析器”(t/1169590)。</p></li><li><div class="src-h"><a href="https://github.com/coolpace/V2EX_Polish" target="_blank" rel="noopener">coolpace/V2EX_Polish</a><span class="src-meta">GitHub · ~1178★</span></div><p>Star 最高的 V2EX 浏览器扩展：内置最热/最新列表、按点赞自动筛热门回复、给用户打标签。</p></li><li><div class="src-h"><a href="https://github.com/sciooga/v2ex-plus" target="_blank" rel="noopener">sciooga/v2ex-plus</a><span class="src-meta">GitHub · ~716★</span></div><p>老牌增强扩展，集成 SOV2EX 站内搜索；历史上含 vDaily 分布式爬虫积累每日数据。</p></li><li><div class="src-h"><a href="https://github.com/gexiao/sov2ex" target="_blank" rel="noopener">gexiao/sov2ex（站内搜索）</a><span class="src-meta">GitHub · ~502★ · sov2ex.com</span></div><p>最接近“结构化内容检索”的项目：按 标题/正文/留言 × 节点 × 日期 × 排序 搜索，提供开放 API。</p></li><li><div class="src-h"><a href="https://github.com/HelloWorldImJoe/v2ex-info-history" target="_blank" rel="noopener">HelloWorldImJoe/v2ex-info-history</a><span class="src-meta">GitHub · data.v2ex.pro</span></div><p>用日报历史数据，把 V2EX 自身的指标变化做成时间序列可视化。</p></li></ul>
+    </div>
+</section>
+
+<section id="timeline"><div class="sec-h"><span class="num">07</span><h2>著名事件 & 治理争议时间线</h2></div>
+<p class="sec-sub">要理解 V2EX 的内容气质，绕不开它“一个人说了算（Livid 人治）”的治理史。</p>
+<div class="card"><div class="tl-row"><span class="tl-year">2006-03</span><p>Livid（刘昕）创立 V2EX，slogan：way to explore。</p></div><div class="tl-row"><span class="tl-year">2011</span><p>福岛核电站译文出圈（14 万点击）；一条比特币挖矿拍卖帖以 60 元成交，从此成为永久“打卡点”，每逢 BTC 新高 V 友回帖纪念。 <a href="https://www.v2ex.com/t/11789" target="_blank" rel="noopener">↗</a></p></div><div class="tl-row"><span class="tl-year">2014-11</span><p>WireLurker 恶意软件在 V2EX 曝光，作者被人肉、收到 360 律师函要求删帖。</p></div><div class="tl-row"><span class="tl-year">2015</span><p>被 GFW 关键词封锁；取得 ICP 备案、服务器迁中国大陆，引发用户隐私抗议。</p></div><div class="tl-row"><span class="tl-year">2018-03</span><p>站长公开 5 个售假文凭用户的手机号与登录 IP，引发“站长是否遵守自家条款”的隐私争议。 <a href="https://www.solidot.org/story?sid=56013" target="_blank" rel="noopener">↗</a></p></div><div class="tl-row"><span class="tl-year">2021-04</span><p>域名再次被 GFW 以 SNI 过滤 + DNS 污染屏蔽，至今需特殊手段访问。</p></div><div class="tl-row"><span class="tl-year">2024-05</span><p>上线邀请码注册制以抗垃圾内容，闲鱼二手邀请码一度被炒到 80 元/个。</p></div><div class="tl-row"><span class="tl-year">2025-07</span><p>在 Solana 链上发 $V2EX 代币、市值一度破 300 万美元；同期“顺丰封号事件”中 Livid 公开表态“个人站点有最高执法权”。 <a href="https://www.v2ex.com/t/1143927" target="_blank" rel="noopener">↗</a></p></div></div>
+</section>
+
+<section id="outside"><div class="sec-h"><span class="num">08</span><h2>外部怎么看 V2EX</h2></div>
+<p class="sec-sub">英文世界的共识画像。</p>
+<div class="card">
+<ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.9">
+<li><b>“中国最接近 Hacker News 的社区”</b>——几乎每个英文来源的开场白，但都紧跟一句“结构很不同”：HN 以分享新闻链接为主，<b>V2EX 以求助 / 讨论 / 晒个人项目 / 生活闲聊为主，纯新闻很少</b>。</li>
+<li>社区映射图谱：<b>v2ex≈Hacker News、知乎≈Quora、SegmentFault≈StackOverflow、掘金≈HN/Medium、脉脉≈Blind</b>。有意思的是，自称“开发者版 HN”的其实是掘金；V2EX 官方自我定位是“<b>创意工作者社区</b>”。</li>
+<li>HN 上反复出现的评价：“它什么都聊（from code to shopping）”“更偏项目、更少新闻”，以及“配谷歌翻译加进每日信息源，用来观察中国开发者动态”。</li>
+<li>负面/风险面：访问慢、言论限制；且被多次点名为<b>安全事件高发地</b>——黑客伪装招聘者在“酷工作”节点发钓鱼帖传播恶意软件偷加密货币（侧面印证“招聘/求职”是外部认知里 V2EX 的突出板块）。</li>
+</ul>
+</div>
+</section>
+
+<section id="links"><div class="sec-h"><span class="num">09</span><h2>关键链接清单</h2></div>
+<p class="sec-sub">所有可点击的核心入口，按用途分组（均为新窗口打开）。</p>
+<div class="card"><div class="lgroup"><h4>官方分类入口</h4><ul><li><a href="https://www.v2ex.com/planes" target="_blank" rel="noopener">位面列表 planes（1353 节点的官方分组）</a></li><li><a href="https://www.v2ex.com/" target="_blank" rel="noopener">首页 11 个导航 tab</a></li><li><a href="https://www.v2ex.com/go/monthly" target="_blank" rel="noopener">月经帖节点 monthly（不进首页/RSS）</a></li><li><a href="https://www.v2ex.com/go/ohno" target="_blank" rel="noopener">请不要再发这样的文章 ohno</a></li><li><a href="https://www.v2ex.com/go/naq" target="_blank" rel="noopener">不是问题的问题 naq</a></li><li><a href="https://www.v2ex.com/go/flamewar" target="_blank" rel="noopener">水深火热 flamewar（引战收纳）</a></li><li><a href="https://www.v2ex.com/go/gossip" target="_blank" rel="noopener">树洞 treehole / 业界八卦 gossip</a></li><li><a href="https://www.v2ex.com/go/gts" target="_blank" rel="noopener">全球工单系统 gts / 摸鱼 moyu</a></li><li><a href="https://www.v2ex.com/api/topics/hot.json" target="_blank" rel="noopener">公开 API：当日最热 hot.json</a></li></ul></div><div class="lgroup"><h4>已有的分类 / 分析 / 数据</h4><ul><li><a href="https://github.com/oldshensheep/v2ex_scrapy" target="_blank" rel="noopener">全站数据集 v2ex_scrapy（80万帖/1090万评论）</a></li><li><a href="https://www.v2ex.com/t/954480" target="_blank" rel="noopener">全站数据分析发布帖（Livid 回应）</a></li><li><a href="https://jasjojo.com/posts/2026-03-18-v2ex-daily-observation/" target="_blank" rel="noopener">AI 语义分类日报：V2EX 每日观察</a></li><li><a href="https://global.v2ex.com/t/1186082" target="_blank" rel="noopener">V 站最热自建节点 Top10</a></li><li><a href="https://www.v2ex.com/t/1199967" target="_blank" rel="noopener">用户画像 / 成分分析工具</a></li><li><a href="https://github.com/gexiao/sov2ex" target="_blank" rel="noopener">站内搜索引擎 SOV2EX</a></li><li><a href="https://github.com/lonnyzhang423/v2ex-hot-hub" target="_blank" rel="noopener">每小时热帖归档 v2ex-hot-hub</a></li><li><a href="https://github.com/v2hot/awesome-v2ex-tips" target="_blank" rel="noopener">新手指南 awesome-v2ex-tips</a></li></ul></div><div class="lgroup"><h4>V2EX 是什么 / 背景</h4><ul><li><a href="https://zh.wikipedia.org/wiki/V2EX" target="_blank" rel="noopener">维基百科（中文）V2EX 词条</a></li><li><a href="https://www.zhihu.com/question/323359961" target="_blank" rel="noopener">知乎：V2EX 到底是什么网站</a></li><li><a href="https://news.ycombinator.com/item?id=25618056" target="_blank" rel="noopener">HN：中国版 Hacker News 是什么</a></li><li><a href="https://en.wikipedia.org/wiki/Draft:V2EX" target="_blank" rel="noopener">英文维基 Draft:V2EX</a></li></ul></div></div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <p><b>V2EX 帖子分类全景调研</b> · 调研日 2026-06-28 · 数据来自 V2EX 公开 API + /planes + 57 条第三方来源（多智能体并行检索 + 链接核验）。</p>
+  <p>口径提醒：主题“帖数”受抽样影响，仅供参考；“回复数 / 引爆力”为 API 原始数据，可点链接复核。个别第三方链接（如 vastzh.com 博客）受 Cloudflare 拦截，建议用 Wayback Machine 查存档。</p>
+  <p>主入口：<a href="https://www.v2ex.com/" target="_blank" rel="noopener">v2ex.com</a> · <a href="https://www.v2ex.com/planes" target="_blank" rel="noopener">位面列表</a> · <a href="https://www.v2ex.com/go/monthly" target="_blank" rel="noopener">月经帖节点</a></p>
+</div></footer>
+
+</body></html>
